@@ -25,7 +25,8 @@ and deletion safeguards. This feature minimum does not replace earlier workflow 
 
 ## Install CLI
 
-Use Homebrew on macOS or a checksum-verified archive from the official New Relic CLI releases page.
+Use Homebrew on macOS, the verification-gated Scoop route on Windows x86_64,
+or a checksum-verified archive from the official New Relic CLI releases page.
 
 ### Option 1: Homebrew (macOS)
 
@@ -33,14 +34,19 @@ Use Homebrew on macOS or a checksum-verified archive from the official New Relic
 brew install newrelic-cli
 ```
 
-### Option 2: Scoop (Windows) — blocked by archive checksum mismatch
+### Option 2: Scoop (Windows x86_64)
 
-The official Scoop manifest hash does not match the published Windows archive in
-three checked releases, including the default-branch manifest reviewed on 2026-11-24.
-The mismatch persists after the manifest version bump; the tag's older manifest is
-not itself the defect. Treat this route as blocked; do not skip or disable checksum
-checks. See the [installation reference](references/installation.md) for immutable
-manifest revisions, archive hashes, and the evidence needed to re-evaluate this block.
+The default-branch manifest checked on 2026-12-02 selects **v0.117.4**. Its hash
+matches the downloaded archive, official release checksums, and GitHub asset digest;
+`newrelic.exe` is at the ZIP root as Scoop expects. The previous checksum block is
+cleared, and layout checked, for this manifest/archive pair only. Scoop is permitted
+only after the [Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
+add the official bucket, verify its source, inspect its selected manifest, and check
+the exact URL, hash, and executable path before installation. Stop on any missing or
+mismatched value; never use `--skip-hash-check` (`-s`). The bucket-qualified install
+command in that procedure prevents selecting a same-named app from another bucket.
+Installation and signature authenticity were not tested. The reference retains
+immutable provenance, exact hashes, and historical failures.
 
 ### Option 3: Manual install from official releases
 
