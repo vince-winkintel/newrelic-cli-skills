@@ -1,6 +1,6 @@
 ---
 name: newrelic-cli-skills
-version: 1.0.13
+version: 1.0.14
 description: >
   Monitor, query, and manage New Relic observability data via the newrelic CLI.
   Covers NRQL queries and organization-scoped macros, AI Monitoring telemetry and datasets, APM performance triage, deployment
@@ -86,14 +86,16 @@ tags:
 
 ## Setup & Auth
 
-For installation, use Homebrew on macOS or an official release archive. The Scoop
-route remains blocked by manifest/archive checksum mismatches, including the checked
-default-branch manifest; do not skip or disable checksum checks. Follow the
-[installation reference](references/installation.md) for immutable evidence and the
-manual path: verify the exact archive against its release's official SHA-256 manifest
-(case-insensitive hex comparison) before extraction. This checks integrity, not
-release authenticity. Confirm the selected version with `newrelic --version` before
-configuring credentials.
+For installation, use Homebrew on macOS or an official release archive. The checked
+Windows x86_64 Scoop manifest for v0.117.4 now matches the downloaded archive,
+release checksums, and GitHub asset digest, with `newrelic.exe` at the ZIP root.
+This clears the earlier checksum/layout block only for that checked manifest;
+recheck the current selection before use and never skip or disable checksum checks.
+Follow the [installation reference](references/installation.md) for immutable
+provenance and the manual path: verify the exact archive against its release's
+SHA-256 manifest (case-insensitive hex comparison) before extraction. This checks
+integrity, not release authenticity; installation and signatures were not verified.
+Confirm the selected version with `newrelic --version` before configuring credentials.
 
 ```bash
 # macOS (Homebrew)
@@ -200,6 +202,6 @@ newrelic entity search --name "" --type HOST
 
 ## References
 
-- [`references/installation.md`](references/installation.md) — CLI installation, checksum checks, and Scoop mismatch evidence
+- [`references/installation.md`](references/installation.md) — CLI installation, checksum checks, and current/historical Scoop evidence
 - [`references/nrql-patterns.md`](references/nrql-patterns.md) — Common NRQL query patterns
 - [`references/performance-triage.md`](references/performance-triage.md) — Step-by-step triage guide

@@ -33,14 +33,16 @@ Use Homebrew on macOS or a checksum-verified archive from the official New Relic
 brew install newrelic-cli
 ```
 
-### Option 2: Scoop (Windows) — blocked by archive checksum mismatch
+### Option 2: Scoop (Windows x86_64)
 
-The official Scoop manifest hash does not match the published Windows archive in
-three checked releases, including the default-branch manifest reviewed on 2026-11-24.
-The mismatch persists after the manifest version bump; the tag's older manifest is
-not itself the defect. Treat this route as blocked; do not skip or disable checksum
-checks. See the [installation reference](references/installation.md) for immutable
-manifest revisions, archive hashes, and the evidence needed to re-evaluate this block.
+The default-branch manifest checked on 2026-12-02 selects **v0.117.4**. Its hash
+matches the downloaded archive, official release checksums, and GitHub asset digest;
+`newrelic.exe` is at the ZIP root as Scoop expects. The previous checksum/layout
+block is cleared for this checked manifest and archive only. Before using Scoop,
+confirm the current manifest still selects matching bytes; stop on any mismatch
+and never skip or disable checksum checks. Installation and signature authenticity
+were not tested. See the [installation reference](references/installation.md) for
+immutable provenance, exact hashes, and retained historical failures.
 
 ### Option 3: Manual install from official releases
 
