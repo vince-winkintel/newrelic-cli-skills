@@ -86,16 +86,19 @@ tags:
 
 ## Setup & Auth
 
-For installation, use Homebrew on macOS or an official release archive. The checked
-Windows x86_64 Scoop manifest for v0.117.4 now matches the downloaded archive,
-release checksums, and GitHub asset digest, with `newrelic.exe` at the ZIP root.
-This clears the earlier checksum/layout block only for that checked manifest;
-recheck the current selection before use and never skip or disable checksum checks.
-Follow the [installation reference](references/installation.md) for immutable
-provenance and the manual path: verify the exact archive against its release's
-SHA-256 manifest (case-insensitive hex comparison) before extraction. This checks
-integrity, not release authenticity; installation and signatures were not verified.
-Confirm the selected version with `newrelic --version` before configuring credentials.
+For installation, use Homebrew on macOS or an official release archive. Scoop is
+also permitted on Windows x86_64, but only after the
+[Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
+add the official bucket, verify its source, inspect the selected manifest, and check
+the exact archive URL, SHA-256, and executable path before the bucket-qualified
+install. Stop on any missing or mismatched value; never use `--skip-hash-check`
+(`-s`) or otherwise bypass checksum verification. The reference retains the exact
+checked manifest/archive pair and historical failures; it does not clear future
+selections automatically. For manual archives, compare the exact filename against
+the same release's SHA-256 manifest (case-insensitive hex comparison) before
+extraction. This checks integrity, not release authenticity; installation and
+signatures were not verified. Confirm the selected version with `newrelic --version`
+before configuring credentials.
 
 ```bash
 # macOS (Homebrew)
