@@ -1,6 +1,6 @@
 ---
 name: newrelic-cli-skills
-version: 1.0.14
+version: 1.0.15
 description: >
   Monitor, query, and manage New Relic observability data via the newrelic CLI.
   Covers NRQL queries and organization-scoped macros, AI Monitoring telemetry and datasets, APM performance triage, deployment
@@ -85,6 +85,18 @@ tags:
 ---
 
 ## Setup & Auth
+
+Snap is no longer a supported installation route. Upstream says its last release
+was 0.68.7 (May 2023) and existing Snap installations receive no updates; see the pinned
+[installation support statement](references/installation.md#supported-installation-routes).
+Linux Snap users should migrate via a checksum-verified official Linux release
+archive. Upstream instructs operators to run `sudo snap remove newrelic-cli` before
+reinstalling; require operator authorization for removal and installation rather
+than executing either automatically. After migration, check `command -v newrelic`
+and `newrelic --version`; stop if `/snap/bin/newrelic` or the old version is still
+selected. Current Scoop selection
+and dated archive validation are distinct; the retained v0.117.4 checks do not
+validate a newer selection.
 
 For installation, use Homebrew on macOS or an official release archive. Scoop is
 also permitted on Windows x86_64, but only after the

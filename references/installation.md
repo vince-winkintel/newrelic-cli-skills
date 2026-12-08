@@ -13,7 +13,50 @@ Confirm the selected release before configuring credentials or using commands.
 Dataset and dataset-version commands require CLI >=v0.117.0. The v0.117.4
 packaging correction does not raise command minima or replace earlier workflow minima.
 
-## Current Scoop check: v0.117.4
+## Supported installation routes
+
+Upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades)
+states that Snap is no longer published: its last release was **0.68.7 (May 2023)**
+and existing Snap installations receive no updates. For Linux Snap users, the
+documented replacement here is the checksum-verified official Linux release-archive
+route at the top of this reference. Upstream instructs operators to run
+`sudo snap remove newrelic-cli` before reinstalling; treat removal and installation
+as operator actions requiring authorization, not commands to execute automatically.
+After migration, check `command -v newrelic` and `newrelic --version`; stop if the
+shell still selects `/snap/bin/newrelic` or reports the old version. This is
+upstream-attributed migration guidance, not a local test of Snap or any installer.
+
+This skill documents Homebrew on macOS, verification-gated Scoop on Windows
+x86_64, and explicit official release archives. Upstream also lists automated
+installers, Chocolatey, and an MSI; listing them does not validate their safety or
+authorize their execution. Existing installation, signature, and publication
+blockers remain in force.
+
+## Current Scoop selection
+
+On 2026-12-08, the official default branch resolved to
+[`b2c91ac9b18f91d7da17807960015be9538b86b1`](https://github.com/newrelic/newrelic-cli/blob/b2c91ac9b18f91d7da17807960015be9538b86b1/newrelic-cli.json),
+with the same revision on readback. Its manifest selects **0.117.6**, the official
+`newrelic-cli_0.117.6_Windows_x86_64.zip`, root `newrelic.exe`, and SHA-256
+`d67473f35aa1d0dbb089796fc47f90299da3ac16453fbc6bf791810af3316d2f`.
+On 2026-12-08, the [GitHub v0.117.6 release asset metadata](https://api.github.com/repos/newrelic/newrelic-cli/releases/tags/v0.117.6)
+for that filename reports asset ID `849715688`, 8,725,091 bytes, and digest
+`sha256:d67473f35aa1d0dbb089796fc47f90299da3ac16453fbc6bf791810af3316d2f`,
+matching the manifest hash. This is metadata agreement, not downloaded-byte,
+release-checksum-file, ZIP-layout, or signature validation.
+
+The [release-tag manifest](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/newrelic-cli.json)
+selects **0.117.5**, the official `newrelic-cli_0.117.5_Windows_x86_64.zip`,
+root `newrelic.exe`, and SHA-256
+`07490f0476c904048b3b9b83c403b1bb2bf4c881ddc8ddfadaaf8e689b0959dd`.
+That hash matches the [GitHub v0.117.5 release asset metadata](https://api.github.com/repos/newrelic/newrelic-cli/releases/tags/v0.117.5)
+inspected on 2026-12-08 (asset ID `845031405`). Metadata agreement alone does not
+verify downloaded bytes, the release checksum file, ZIP layout, or signatures.
+Neither newer archive was downloaded or executed for these observations.
+Scoop uses the actual bucket selection; a release tag is not proof of its current
+pin. Apply the full procedure below to the selected pair before installation.
+
+## Dated archive validation: v0.117.4 (2026-12-02)
 
 Scoop uses the bucket's default branch. On 2026-12-02, `main` resolved to
 [`f87a3db6d28071261fb539c7dc037a757585e585`](https://github.com/newrelic/newrelic-cli/blob/f87a3db6d28071261fb539c7dc037a757585e585/newrelic-cli.json)
@@ -38,7 +81,7 @@ check the current manifest's exact URL, hash, and executable path against the
 selected release; stop if any URL, hash, or executable path is missing or mismatched.
 Never bypass checks.
 No Scoop install or Windows execution was performed, so this is not an end-to-end
-installation validation. The same v0.117.4 ZIP is the current manual Windows
+installation validation. The same v0.117.4 ZIP is a dated, verified manual Windows
 x86_64 alternative; follow the checksum and version checks above.
 
 ## Scoop verification procedure (Windows x86_64)
@@ -70,9 +113,11 @@ These are operator instructions, not a claim that a Scoop installation was teste
    `architecture.64bit.bin`.
    The URL must name that exact version's Windows x86_64 ZIP under the official
    `https://github.com/newrelic/newrelic-cli/releases/download/v<VERSION>/` path.
-   For the recorded pair above, require its exact URL, SHA-256, and root
-   `bin: ["newrelic.exe"]`. A different selection requires a fresh full check;
-   the recorded success is not transferable.
+   Require root `bin: ["newrelic.exe"]` and verify the selected URL and SHA-256
+   using step 3 for every installation selection. The only recorded byte/layout
+   success is the dated v0.117.4 pair; it is not transferable. Every other
+   selection, including v0.117.6, requires the same fresh full check, not merely
+   agreement with the metadata observations above.
 
 3. Download the exact selected ZIP and the same release's official checksum manifest.
    Compute SHA-256 as described above and require a three-way match with the
@@ -124,8 +169,8 @@ these pairs fail Scoop's executable layout as well as its hash check:
 | [`1e741dd170d59df6b356a68cc7f56a0a72c98194`](https://github.com/newrelic/newrelic-cli/blob/1e741dd170d59df6b356a68cc7f56a0a72c98194/newrelic-cli.json) (default branch at review) | 0.117.1 | `d91e109082cf7c1840a3b7839bbb0664ec75efc4fc66c033d4bf60ebb940b91c` | `65fed60b603b360a8b1ea547bd03e4c9a254a3b6d5016d7488eecdaef801e88d` |
 
 These historical manifest/archive pairs remain unsuitable for Scoop; do not bypass
-checksum verification. The current v0.117.4 check above supersedes the blanket
-block, without changing these historical observations. A version bump alone is not proof.
+checksum verification. The dated v0.117.4 check above cleared the block only for that pair,
+without changing these historical observations or validating newer selections. A version bump alone is not proof.
 These observations cover the three rows, not every historical or future manifest;
 the cause was not established by this repository's original byte checks. Upstream
 [commit 87db69d70f90d62596e25e5ad38cb4b295af65b6](https://github.com/newrelic/newrelic-cli/commit/87db69d70f90d62596e25e5ad38cb4b295af65b6)
@@ -155,7 +200,7 @@ downloaded on 2026-12-02 instead hashes to
 matching both official release checksum files and GitHub asset digest (asset ID
 `816661773`). Its sole member is `dist/newrelic_windows_amd64_v1/newrelic.exe`;
 there is no root `newrelic.exe`. Both the checksum and executable path disagree
-with that older manifest. This is distinct from the verified current default branch.
+with that older manifest. This is distinct from the default-branch pair verified on 2026-12-02.
 
 ## Scope of evidence
 
@@ -167,15 +212,15 @@ Authenticode certificate/signature; it makes no signature-verification claim.
 Where authenticated origin is required, stop until a trusted signing identity and
 verification procedure have been independently established.
 
-The earlier [immutable source comparison](https://github.com/newrelic/newrelic-cli/compare/05ba094109ac9db08c72c6e13f213ee8c58f0959...68884ea61cd53b328e3bf391dc61995173ed8dd6)
+The 1.0.13 refresh's [v0.117.0 to v0.117.1 immutable source comparison](https://github.com/newrelic/newrelic-cli/compare/05ba094109ac9db08c72c6e13f213ee8c58f0959...68884ea61cd53b328e3bf391dc61995173ed8dd6)
 and full-source verification of 574 Git blobs show changes only to CHANGELOG.md
 and newrelic-cli.json. Runtime, commands, help, and dependencies are unchanged.
-This refresh did not execute any release binary or installer. The Windows archive
+That refresh did not execute any release binary or installer. The Windows archive
 checksum observations do not validate every OS artifact or establish installer
 safety. Existing activation, diagnostic, security, and publication blockers remain
 separate and unresolved. Raw verification evidence is retained outside this repository.
 
-This refresh evaluates the complete [v0.117.1 to v0.117.4 range](https://github.com/newrelic/newrelic-cli/compare/68884ea61cd53b328e3bf391dc61995173ed8dd6...b7366e95e11e33b3f7b861346a194134abd245e6),
+The 1.0.14 refresh evaluated the complete [v0.117.1 to v0.117.4 range](https://github.com/newrelic/newrelic-cli/compare/68884ea61cd53b328e3bf391dc61995173ed8dd6...b7366e95e11e33b3f7b861346a194134abd245e6),
 covering 10 commits and 18 changed paths since the previously reviewed release:
 
 - [v0.117.2](https://github.com/newrelic/newrelic-cli/compare/68884ea61cd53b328e3bf391dc61995173ed8dd6...9af3c862da34eeef7287d1761ed0dad9326b97b5)
@@ -204,3 +249,35 @@ unchanged dependency-driven runtime behavior. No all-OS, S3, installer, or
 signature-verification claim follows. Existing activation, diagnostic, security,
 and publication blockers remain separate and unresolved. These documentation
 corrections are not security, publication, or installation clearance.
+
+The 1.0.15 refresh evaluates the complete [v0.117.4 to v0.117.6 range](https://github.com/newrelic/newrelic-cli/compare/b7366e95e11e33b3f7b861346a194134abd245e6...607819c84ccc0d75f2a28680811a3aed778d126f),
+covering eight commits and 28 changed paths since the previously reviewed release:
+
+- [v0.117.4 to v0.117.5](https://github.com/newrelic/newrelic-cli/compare/b7366e95e11e33b3f7b861346a194134abd245e6...b9e9770fbfdbdfe405fd5ffa2c7357a3ef6a9485)
+  covers three commits and 25 paths. The [recipe build](https://github.com/newrelic/newrelic-cli/blob/b9e9770fbfdbdfe405fd5ffa2c7357a3ef6a9485/build/recipes.mk)
+  now downloads `recipes.zip` from S3 but checks it against the same-version
+  open-install-library GitHub Release's `recipes.zip.sha256`, failing closed if
+  that checksum is unavailable, empty, or mismatched. This supersedes the 1.0.12
+  audit's observation that an unavailable recipe checksum was skipped. The
+  version-pointer lookup is cached and format-checked, and downloads gain
+  timeouts/retries. [Release orchestration](https://github.com/newrelic/newrelic-cli/blob/b9e9770fbfdbdfe405fd5ffa2c7357a3ef6a9485/.github/workflows/release-orchestrate.yml)
+  preflights the recipe build before tagging. Release tools and external workflow
+  actions are pinned; Renovate retains deliberate `@main` references to this
+  repository's own reusable workflows. Publishing/README, changelog, and Scoop
+  updates are build/release maintenance, not a new skill installation workflow.
+- [v0.117.5 to v0.117.6](https://github.com/newrelic/newrelic-cli/compare/b9e9770fbfdbdfe405fd5ffa2c7357a3ef6a9485...607819c84ccc0d75f2a28680811a3aed778d126f)
+  covers five commits and six paths; supplied full-source verification covers
+  573 Git blobs at v0.117.6. The [Dockerfile](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/build/package/Dockerfile)
+  changes Alpine 3.24 to 3.25.0, the README retires Snap, two already-retired
+  workflows are deleted, and changelog/Scoop metadata advances. The Docker base
+  change alone does not establish runtime compatibility or security.
+
+Across this cumulative range, `cmd/`, `internal/`, `docs/cli/`, and module
+dependency files are unchanged; no new command minima were identified. Historical
+help captures retain their original provenance, with no current-help equality
+claim. The 1.0.15 refresh and review follow-up inspected source and release asset
+metadata only: no release binary, installer, build, recipe download, or release
+automation was executed, and neither v0.117.5 nor v0.117.6 archive was downloaded.
+Source and metadata checks do not extend the dated v0.117.4 byte/layout result,
+verify signatures, or clear existing activation, diagnostic, installation,
+security, or publication blockers.
