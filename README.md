@@ -30,9 +30,13 @@ or a checksum-verified archive from the official New Relic CLI releases page.
 
 Upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades)
 states that Snap is no longer published: its last release was **0.68.7 (May 2023)**
-and existing Snap installations receive no updates. Migrate to a supported method
-using the verification gates below. This is upstream's support statement, not a
-local test of Snap or any installer.
+and existing Snap installations receive no updates. Linux Snap users should use
+the checksum-verified manual release-archive route in Option 3. Upstream instructs
+operators to run `sudo snap remove newrelic-cli` before reinstalling; removal and
+installation require operator authorization, not automatic execution. After
+migration, check `command -v newrelic` and `newrelic --version`; stop if the shell
+still selects `/snap/bin/newrelic` or reports the old version. This is
+upstream-attributed guidance, not a local test of Snap or any installer.
 
 ### Option 1: Homebrew (macOS)
 
