@@ -28,6 +28,12 @@ and deletion safeguards. This feature minimum does not replace earlier workflow 
 Use Homebrew on macOS, the verification-gated Scoop route on Windows x86_64,
 or a checksum-verified archive from the official New Relic CLI releases page.
 
+Upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades)
+states that Snap is no longer published: its last release was **0.68.7 (May 2023)**
+and existing Snap installations receive no updates. Migrate to a supported method
+using the verification gates below. This is upstream's support statement, not a
+local test of Snap or any installer.
+
 ### Option 1: Homebrew (macOS)
 
 ```bash
@@ -36,10 +42,12 @@ brew install newrelic-cli
 
 ### Option 2: Scoop (Windows x86_64)
 
-The default-branch manifest checked on 2026-12-02 selects **v0.117.4**. Its hash
-matches the downloaded archive, official release checksums, and GitHub asset digest;
-`newrelic.exe` is at the ZIP root as Scoop expects. The previous checksum block is
-cleared, and layout checked, for this manifest/archive pair only. Scoop is permitted
+The default-branch manifest inspected on 2026-12-08 selects **v0.117.6**; the
+v0.117.6 tag's manifest selects **v0.117.5**. See the
+[dated source observations](references/installation.md#current-scoop-selection)
+for immutable revisions and verification limits. The retained 2026-12-02 archive
+hash and layout validation applies only to **v0.117.4**, not either newer selection.
+Scoop is permitted
 only after the [Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
 add the official bucket, verify its source, inspect its selected manifest, and check
 the exact URL, hash, and executable path before installation. Stop on any missing or

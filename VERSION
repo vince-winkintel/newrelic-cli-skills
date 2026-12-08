@@ -1,8 +1,12 @@
-1.0.14
+1.0.15
 
 Release/version change metadata for this skill set lives here, not in individual skill files.
 
 Historical notes consolidated from skill docs:
+- Skill package v1.0.15
+  - Documentation-only evaluation of trusted processed newrelic-cli v0.117.5 (b9e9770fbfdbdfe405fd5ffa2c7357a3ef6a9485) to v0.117.6 (607819c84ccc0d75f2a28680811a3aed778d126f). Supplied complete source verification covers 573 Git blobs and six changed paths. Authoritative release notes identify the Alpine 3.24 -> 3.25.0 Docker base change and removal of Snap from supported installation methods.
+  - Added upstream-attributed Snap retirement guidance with immutable provenance. Corrected dated Scoop guidance: default branch b2c91ac9b18f91d7da17807960015be9538b86b1 selects v0.117.6 on 2026-12-08 with stable readback, while the release tag selects v0.117.5. The v0.117.5 manifest hash matches GitHub asset metadata only; neither newer archive was downloaded, hashed, inspected, installed, or executed. Preserved v0.117.4 byte/layout validation and historical failures without extending clearance.
+  - Dispositioned both retired workflow deletions and changelog maintenance without operational changes. The Docker base update does not justify a runtime, compatibility, security, or command-minimum claim. No cmd/, internal/, docs/cli/, or module dependency files changed in this comparison; historical help provenance and feature minima remain unchanged. No new help capture, credential access, installation, production action, or publication occurred. Runtime scripts and all inherited activation, diagnostic, installation, security, and publication blockers remain unchanged and unresolved.
 - Skill package v1.0.14
   - Docs-only refresh covering newrelic-cli v0.117.1 (68884ea61cd53b328e3bf391dc61995173ed8dd6)...v0.117.4 (b7366e95e11e33b3f7b861346a194134abd245e6): 10 commits / 18 changed paths. The separately verified v0.117.3...v0.117.4 hop changes seven paths; supplied full-source verification covers all 575 official Git blobs at v0.117.4. Windows signing moves into the goreleaser post-build hook before packaging.
   - Evaluated v0.117.2 (9af3c862da34eeef7287d1761ed0dad9326b97b5): E2E/cleanup CI switches to the maintained deployer image, plus changelog/Scoop maintenance. Evaluated v0.117.3 (c8e84b586a4bd01d89a3cd0276d57a5a7f8315c0): Go 1.26.9 -> 1.26.11, runtime gojq 0.12.16 -> 0.12.20, x/exp and indirect dependency updates, build-tool-module OpenTelemetry updates to 1.47.0, and CI scan/checkout maintenance. OpenTelemetry changes are in tools/go.mod, not the CLI runtime module. Immutable comparisons and module links are in references/installation.md.

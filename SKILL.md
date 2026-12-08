@@ -1,6 +1,6 @@
 ---
 name: newrelic-cli-skills
-version: 1.0.14
+version: 1.0.15
 description: >
   Monitor, query, and manage New Relic observability data via the newrelic CLI.
   Covers NRQL queries and organization-scoped macros, AI Monitoring telemetry and datasets, APM performance triage, deployment
@@ -85,6 +85,13 @@ tags:
 ---
 
 ## Setup & Auth
+
+Snap is no longer a supported installation route. Upstream says its last release
+was 0.68.7 (May 2023) and receives no updates; see the pinned
+[installation support statement](references/installation.md#supported-installation-routes).
+Use the verification-gated routes below when migrating. Current Scoop selection
+and dated archive validation are distinct; the retained v0.117.4 checks do not
+validate a newer selection.
 
 For installation, use Homebrew on macOS or an official release archive. Scoop is
 also permitted on Windows x86_64, but only after the
