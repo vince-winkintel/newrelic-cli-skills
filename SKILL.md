@@ -1,6 +1,6 @@
 ---
 name: newrelic-cli-skills
-version: 1.0.15
+version: 1.0.16
 description: >
   Monitor, query, and manage New Relic observability data via the newrelic CLI.
   Covers NRQL queries and organization-scoped macros, AI Monitoring telemetry and datasets, APM performance triage, deployment
@@ -18,7 +18,9 @@ metadata:
       and infrastructure host data from the New Relic API. The documented New Relic CLI
       has no alerts command tree, so alert and incident workflows in this repo are read-only.
       Write operations include deployment marker creation and organization-scoped NRQL
-      macro creation/update/deletion, plus irreversible AI Monitoring dataset/version deletion.
+      macro creation/update/deletion, AI Monitoring CSV/JSON dataset creation and upload,
+      plus irreversible dataset/version deletion. Creation requires approval for the
+      exact file contents and effective account/region; it has no confirmation prompt.
       Dataset deletion cascades to all versions; last-version deletion also deletes its dataset.
       Require explicit approval of exact dataset/version IDs and cascade scope, fresh
       read-back before deletion, and exact-result verification afterward; do not bypass
@@ -46,8 +48,9 @@ metadata:
       notes: |
         NEW_RELIC_API_KEY must be a User Key (starts with NRAK-).
         NEW_RELIC_ACCOUNT_ID is the numeric account ID from the NR UI.
-        AI Monitoring dataset and dataset-version commands require CLI >=v0.117.0;
-        check newrelic --version before using them. This floor applies only to those commands.
+        AI Monitoring dataset search, version listing, and deletion require CLI >=v0.117.0;
+        record reads and CSV creation require >=v0.117.7, JSON creation >=v0.117.8.
+        Check newrelic --version before use; other workflow minima remain unchanged.
         See references/installation.md for CLI installation instructions.
         Use an API key scoped to the minimum required accounts.
         Macro writes require Organization product admin or Organization manager access;
@@ -199,7 +202,7 @@ newrelic entity search --name "" --type HOST
 |---|---|
 | [`apm/`](apm/SKILL.md) | Performance triage, slow transactions, error analysis |
 | [`nrql/`](nrql/SKILL.md) | Custom queries, dashboards, ad-hoc exploration, and approval-gated organization macros |
-| [`aimonitoring/`](aimonitoring/SKILL.md) | AI/LLM telemetry, dataset discovery/version inventory, and approval-gated deletion |
+| [`aimonitoring/`](aimonitoring/SKILL.md) | AI/LLM telemetry, dataset/version inventory, record reads, approved CSV/JSON creation, and deletion |
 | [`deployments/`](deployments/SKILL.md) | Mark releases, correlate deploys with performance |
 | [`alerts/`](alerts/SKILL.md) | Read-only incident telemetry and entity alert severity |
 | [`infrastructure/`](infrastructure/SKILL.md) | Host metrics, CPU/memory, process monitoring |
