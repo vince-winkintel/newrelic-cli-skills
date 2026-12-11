@@ -75,31 +75,13 @@ Use this skill only for New Relic. If the request does not name New Relic, NRQL,
 
 ## Setup & Auth
 
-Snap is no longer a supported installation route. Upstream says its last release
-was 0.68.7 (May 2023) and existing Snap installations receive no updates; see the pinned
-[installation support statement](references/installation.md#supported-installation-routes).
-Linux Snap users should migrate via a checksum-verified official Linux release
-archive. Upstream instructs operators to run `sudo snap remove newrelic-cli` before
-reinstalling; require operator authorization for removal and installation rather
-than executing either automatically. After migration, check `command -v newrelic`
-and `newrelic --version`; stop if `/snap/bin/newrelic` or the old version is still
-selected. Current Scoop selection
-and dated archive validation are distinct; the retained v0.117.4 checks do not
-validate a newer selection.
-
-For installation, use Homebrew on macOS or an official release archive. Scoop is
-also permitted on Windows x86_64, but only after the
-[Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
-add the official bucket, verify its source, inspect the selected manifest, and check
-the exact archive URL, SHA-256, and executable path before the bucket-qualified
-install. Stop on any missing or mismatched value; never use `--skip-hash-check`
-(`-s`) or otherwise bypass checksum verification. The reference retains the exact
-checked manifest/archive pair and historical failures; it does not clear future
-selections automatically. For manual archives, compare the exact filename against
-the same release's SHA-256 manifest (case-insensitive hex comparison) before
-extraction. This checks integrity, not release authenticity; installation and
-signatures were not verified. Confirm the selected version with `newrelic --version`
-before configuring credentials.
+Install with Homebrew on macOS or a checksum-verified archive from the official
+releases page. Scoop is permitted on Windows x86_64 only after the
+[Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64).
+Snap is unsupported; uninstalling it is an operator action (see
+[supported installation routes](references/installation.md#supported-installation-routes)).
+Never bypass checksum verification, and confirm `newrelic --version` before
+configuring credentials.
 
 ```bash
 # macOS (Homebrew)
@@ -222,6 +204,6 @@ newrelic entity search --name "" --type HOST
 
 ## References
 
-- [`references/installation.md`](references/installation.md) — CLI installation, checksum checks, and current/historical Scoop evidence
+- [`references/installation.md`](references/installation.md) — CLI installation, checksum verification, and Scoop verification procedure
 - [`references/nrql-patterns.md`](references/nrql-patterns.md) — Common NRQL query patterns
 - [`references/performance-triage.md`](references/performance-triage.md) — Step-by-step triage guide

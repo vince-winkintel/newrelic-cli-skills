@@ -31,15 +31,7 @@ upload/record behavior, and deletion safeguards. These feature minima do not rep
 Use Homebrew on macOS, the verification-gated Scoop route on Windows x86_64,
 or a checksum-verified archive from the official New Relic CLI releases page.
 
-Upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades)
-states that Snap is no longer published: its last release was **0.68.7 (May 2023)**
-and existing Snap installations receive no updates. Linux Snap users should use
-the checksum-verified manual release-archive route in Option 3. Upstream instructs
-operators to run `sudo snap remove newrelic-cli` before reinstalling; removal and
-installation require operator authorization, not automatic execution. After
-migration, check `command -v newrelic` and `newrelic --version`; stop if the shell
-still selects `/snap/bin/newrelic` or reports the old version. This is
-upstream-attributed guidance, not a local test of Snap or any installer.
+Snap is no longer published: upstream's last Snap release was 0.68.7 (May 2023) and existing Snap installations receive no updates. Linux Snap users must uninstall the Snap package themselves, following upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades), then install from a checksum-verified official Linux release archive as described in Option 3. Uninstalling and installing software are operator actions; this skill does not run them. After migration, check `command -v newrelic` and `newrelic --version`; stop if the shell still selects `/snap/bin/newrelic` or reports the old version.
 
 ### Option 1: Homebrew (macOS)
 
@@ -49,20 +41,8 @@ brew install newrelic-cli
 
 ### Option 2: Scoop (Windows x86_64)
 
-The v0.117.8 tag manifest selects **v0.117.7**. The retained default-branch
-observation from 2026-12-08 selects **v0.117.6**; it is historical, not a current
-bucket check. The v0.117.6 tag's manifest selects **v0.117.5**. See the
-[dated source observations](references/installation.md#current-scoop-selection)
-for immutable revisions and verification limits. The retained 2026-12-02 archive
-hash and layout validation applies only to **v0.117.4**, not any newer selection.
-Scoop is permitted
-only after the [Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
-add the official bucket, verify its source, inspect its selected manifest, and check
-the exact URL, hash, and executable path before installation. Stop on any missing or
-mismatched value; never use `--skip-hash-check` (`-s`). The bucket-qualified install
-command in that procedure prevents selecting a same-named app from another bucket.
-Installation and signature authenticity were not tested. The reference retains
-immutable provenance, exact hashes, and historical failures.
+Scoop is permitted only after the [Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64).
+Never use `--skip-hash-check` (`-s`).
 
 ### Option 3: Manual install from official releases
 
@@ -77,8 +57,7 @@ immutable provenance, exact hashes, and historical failures.
 4. Only after a match, extract it and move `newrelic` (Windows: `newrelic.exe`) into a directory on your `PATH`.
 5. Run `newrelic --version` and confirm it reports the release you selected before configuring credentials.
 
-The [installation reference](references/installation.md) records the verified Windows
-archive alternative and the limits of that verification.
+The [installation reference](references/installation.md) describes the limits of this verification.
 
 ## Setup
 
