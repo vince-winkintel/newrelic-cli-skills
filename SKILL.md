@@ -40,7 +40,7 @@ metadata:
         Macro writes require Organization product admin or Organization manager access;
         Organization read only grants macro reads. Confirm the effective organization
         and its primary region before macro operations; environment credentials can
-        override the selected profile. See nrql/SKILL.md for preflight and write gates.
+        override the selected profile. See nrql/references/macros.md for preflight and write gates.
         IAM writes also require organization-level authorization for the user associated
         with the key: Authentication domain manager or Organization manager for
         usermanagement, and Organization manager for accessmanagement grant writes.
@@ -111,8 +111,8 @@ No command in this table runs until the user has confirmed, in the current conve
 | Operation | Module | Reversible | Confirm before running |
 |---|---|---|---|
 | `apm deployment create` | [`deployments/SKILL.md`](deployments/SKILL.md) | No | Application ID, revision, description |
-| `nrql macros create`, `update` | [`nrql/SKILL.md`](nrql/SKILL.md) | Yes | Organization, macro name, full definition, downstream impact |
-| `nrql macros delete` | [`nrql/SKILL.md`](nrql/SKILL.md) | No | Organization, exact macro ID, downstream impact |
+| `nrql macros create`, `update` | [`nrql/references/macros.md`](nrql/references/macros.md) | Yes | Organization, macro name, full definition, downstream impact |
+| `nrql macros delete` | [`nrql/references/macros.md`](nrql/references/macros.md) | No | Organization, exact macro ID, downstream impact |
 | `aimonitoring dataset create-csv`, `create-json` | [`aimonitoring/references/datasets.md`](aimonitoring/references/datasets.md) | By deletion only | Exact file contents, account, region |
 | `aimonitoring dataset delete` (cascades to all versions) | same | No | Exact dataset ID and cascade scope |
 | `aimonitoring dataset delete-version` (last version also deletes the dataset) | same | No | Exact dataset and version IDs, cascade scope |
@@ -205,5 +205,6 @@ newrelic entity search --name "" --type HOST
 ## References
 
 - [`references/installation.md`](references/installation.md) — CLI installation, checksum verification, and Scoop verification procedure
+- [`nrql/references/macros.md`](nrql/references/macros.md) — Organization-scoped macro preflight and write gates
 - [`references/nrql-patterns.md`](references/nrql-patterns.md) — Common NRQL query patterns
 - [`references/performance-triage.md`](references/performance-triage.md) — Step-by-step triage guide
