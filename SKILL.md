@@ -1,6 +1,6 @@
 ---
 name: newrelic-cli-skills
-version: 1.0.16
+version: 1.0.17
 description: >
   New Relic observability and administration through the newrelic CLI: NRQL queries
   and organization-scoped macros, AI Monitoring telemetry and datasets, APM triage,
