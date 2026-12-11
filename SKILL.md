@@ -2,43 +2,27 @@
 name: newrelic-cli-skills
 version: 1.0.16
 description: >
-  Monitor, query, and manage New Relic observability data via the newrelic CLI.
-  Covers NRQL queries and organization-scoped macros, AI Monitoring telemetry and datasets, APM performance triage, deployment
-  markers, read-only alert and incident inspection,
-  infrastructure monitoring, agent diagnostics, and identity/access administration.
-  Use when user asks about LLM token usage, AI application telemetry or datasets, application
-  performance, error rates, slow transactions, deployment tracking, incident inspection,
-  New Relic setup, users, groups, roles, permissions, or access grants.
+  New Relic observability and administration through the newrelic CLI: NRQL queries
+  and organization-scoped macros, AI Monitoring telemetry and datasets, APM triage,
+  deployment markers, read-only alert and incident inspection, infrastructure
+  metrics, agent diagnostics, and identity/access administration.
+  Use only when the user explicitly names New Relic, NRQL, or the newrelic CLI.
+  Do not use for generic questions about errors, performance, deployments, users,
+  roles, or permissions that do not name New Relic.
+allowed-tools: Bash(newrelic:*) Bash(jq:*) Bash(scripts/*:*)
 metadata:
   openclaw:
     purpose: >
-      New Relic observability skill for both read and targeted write workflows.
-      Reads APM metrics, NRQL query results, AI Monitoring events (including potentially
-      sensitive prompt/response content and tool inputs), incidents, entity alert severity,
-      and infrastructure host data from the New Relic API. The documented New Relic CLI
-      has no alerts command tree, so alert and incident workflows in this repo are read-only.
-      Write operations include deployment marker creation and organization-scoped NRQL
-      macro creation/update/deletion, AI Monitoring CSV/JSON dataset creation and upload,
-      plus irreversible dataset/version deletion. Creation requires approval for the
-      exact file contents and effective account/region; it has no confirmation prompt.
-      Dataset deletion cascades to all versions; last-version deletion also deletes its dataset.
-      Require explicit approval of exact dataset/version IDs and cascade scope, fresh
-      read-back before deletion, and exact-result verification afterward; do not bypass
-      confirmation for automation. See aimonitoring/references/datasets.md. Require explicit approval before macro writes,
-      inspect downstream query/dashboard impact with coverage gaps disclosed, and read
-      the exact target back. Macros are not supported in alert conditions; cached query
-      execution may lag behind stored-state read-back.
-      Diagnostics validate writes hostname-bearing NrIntegrationError tracer telemetry;
-      require explicit approval for the verified effective target and hostname disclosure,
-      and do not blindly retry interrupted writes. Diagnostics run can download and
-      execute nrdiag, including when listing suites; require explicit download/execution
-      approval and separate authorization for any diagnostic-data upload. The advertised
-      attachment-key flag is not forwarded by this CLI runner; do not assume upload.
-      IAM workflows add user/group
-      CRUD, membership changes, and access-grant creation/revocation; require explicit
-      confirmation before IAM writes and verify each
-      write by reading the target back. Helper scripts execute newrelic CLI commands only
-      and should validate untrusted inputs before embedding them in NRQL.
+      Reads New Relic data through the newrelic CLI: APM metrics, NRQL results, AI
+      Monitoring events and dataset records (which may contain prompt and response
+      content), incidents, entity alert severity, infrastructure metrics, and IAM
+      inventory. Writes are limited to deployment markers, organization-scoped NRQL
+      macros, AI Monitoring datasets and versions, IAM users, groups and grants, CLI
+      profiles, and diagnostics that emit telemetry or download and run nrdiag.
+      Every write requires the user's explicit confirmation of the exact target in
+      the current conversation; see "Write operations" in SKILL.md. Never uses
+      elevated privileges. Network access is to New Relic endpoints through the
+      newrelic binary only.
     requires:
       env:
         - NEW_RELIC_API_KEY
@@ -76,6 +60,8 @@ tags:
 
 ## Quick Decision Tree
 
+Use this skill only for New Relic. If the request does not name New Relic, NRQL, or the newrelic CLI, stop.
+
 **Performance issue reported?** → [`apm/SKILL.md`](apm/SKILL.md)
 **Need to query data or manage organization-scoped NRQL macros?** → [`nrql/SKILL.md`](nrql/SKILL.md)
 **AI/LLM telemetry, datasets, or dataset versions?** → [`aimonitoring/SKILL.md`](aimonitoring/SKILL.md)
@@ -83,7 +69,7 @@ tags:
 **Inspecting alerts or incidents?** → [`alerts/SKILL.md`](alerts/SKILL.md)
 **Infrastructure/host issues?** → [`infrastructure/SKILL.md`](infrastructure/SKILL.md)
 **Agent not reporting?** → [`diagnostics/SKILL.md`](diagnostics/SKILL.md)
-**Users, groups, roles, permissions, or access grants?** → [`iam/SKILL.md`](iam/SKILL.md)
+**New Relic users, groups, roles, permissions, or access grants?** → [`iam/SKILL.md`](iam/SKILL.md)
 
 ---
 
@@ -139,6 +125,28 @@ terminal decoration. It does not necessarily identify the effective credentials:
 global `--profile` flag can select another profile, while `NEW_RELIC_API_KEY`,
 `NEW_RELIC_ACCOUNT_ID`, `NEW_RELIC_REGION`, and `NEW_RELIC_LICENSE_KEY` override the
 corresponding stored profile fields.
+
+---
+
+## Write operations
+
+No command in this table runs until the user has confirmed, in the current conversation, the exact target of that command: IDs, names, account, and region. Confirmation for one target does not cover another. There is no automation or batch bypass. After each write, read the target back and report what changed. This skill never runs commands with elevated privileges (root or administrator); installing or removing software is an operator action.
+
+| Operation | Module | Reversible | Confirm before running |
+|---|---|---|---|
+| `apm deployment create` | [`deployments/SKILL.md`](deployments/SKILL.md) | No | Application ID, revision, description |
+| `nrql macros create`, `update` | [`nrql/SKILL.md`](nrql/SKILL.md) | Yes | Organization, macro name, full definition, downstream impact |
+| `nrql macros delete` | [`nrql/SKILL.md`](nrql/SKILL.md) | No | Organization, exact macro ID, downstream impact |
+| `aimonitoring dataset create-csv`, `create-json` | [`aimonitoring/references/datasets.md`](aimonitoring/references/datasets.md) | By deletion only | Exact file contents, account, region |
+| `aimonitoring dataset delete` (cascades to all versions) | same | No | Exact dataset ID and cascade scope |
+| `aimonitoring dataset delete-version` (last version also deletes the dataset) | same | No | Exact dataset and version IDs, cascade scope |
+| `usermanagement users` and `groups` `create`, `update`, `delete`; `groups members add`, `remove` | [`iam/SKILL.md`](iam/SKILL.md) | Varies | Authentication domain, exact user or group ID, change |
+| `accessmanagement grants create`, `revoke` | [`iam/SKILL.md`](iam/SKILL.md) | Yes | Group, role, and account or organization scope |
+| `profile add`, `default`, `delete` | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | Yes | Exact profile name, account ID, region |
+| `diagnose validate` (writes tracer telemetry with hostname) | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | No | Effective account and region, hostname disclosure |
+| `diagnose run` (downloads and executes nrdiag) | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | No | Download and execution; any data upload separately |
+
+Each module keeps its own detailed safeguards.
 
 ---
 

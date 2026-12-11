@@ -11,7 +11,9 @@ An [OpenClaw](https://openclaw.ai) agent skill for monitoring, querying, and man
 - **Alert and incident inspection** — query incident telemetry and inspect entity alert severity without mutating alert configuration
 - **Infrastructure monitoring** — host CPU, memory, disk, and process metrics
 - **CLI and agent diagnostics** — check CLI profile/connectivity and agent reporting; live validation telemetry and nrdiag download/execution require explicit approval, with separate authorization for diagnostic-data uploads
-- **Identity and access management** — inspect and administer authentication domains, users, groups, memberships, roles, permissions, and access grants
+- **New Relic identity and access management** — inspect and administer authentication domains, users, groups, memberships, roles, permissions, and access grants
+
+The skill activates only for requests that name New Relic, NRQL, or the newrelic CLI.
 
 ## Requirements
 
