@@ -4,8 +4,10 @@ Use the New Relic CLI to find applications reporting AI/LLM telemetry and query 
 underlying AI Monitoring NRDB events, discover datasets, list dataset versions,
 read records, and create datasets from approved CSV/JSON uploads.
 
-Discovery, record reads, and event queries are read-only. Dataset creation uploads
-file contents and requires approval for the exact data and effective account/region.
+Discovery, record reads, and event queries do not mutate data, but record-content
+reads require separate disclosure authorization; read-only does not mean inventory.
+Dataset creation uploads file contents and requires approval for the exact data
+and effective account/region.
 Dataset/version deletion is irreversible
 and requires the explicit approval workflow in the [dataset reference](references/datasets.md).
 Read results can contain sensitive prompts,
@@ -58,7 +60,7 @@ dataset command: it covers effective credential/region scope,
 local filters, pagination limits, output fields, fresh read-back, explicit approval,
 cascade/last-version effects, record pagination and fields, CSV/JSON parsing and
 encoding limits, upload approval, and post-action verification. An inventory request
-does not authorize deletion.
+does not authorize record-content reads, upload, or deletion.
 
 ---
 
