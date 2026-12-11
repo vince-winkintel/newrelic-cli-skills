@@ -6,7 +6,7 @@ An [OpenClaw](https://openclaw.ai) agent skill for monitoring, querying, and man
 
 - **Performance triage** — identify slow transactions, DB bottlenecks, and error spikes
 - **NRQL queries and macros** — run ad-hoc queries and manage reusable organization-scoped expressions; macro writes require explicit approval and impact review
-- **AI Monitoring** — find AI-enabled applications and inspect LLM token, error, tool, embedding, and message telemetry; discover datasets and versions, with explicit approval required for irreversible deletion
+- **AI Monitoring** — find AI-enabled applications and inspect LLM token, error, tool, embedding, and message telemetry; discover datasets and versions, read records, and create datasets from approved CSV/JSON uploads; deletion requires explicit approval
 - **Deployment markers** — record releases so you can correlate deploys with performance changes
 - **Alert and incident inspection** — query incident telemetry and inspect entity alert severity without mutating alert configuration
 - **Infrastructure monitoring** — host CPU, memory, disk, and process metrics
@@ -19,9 +19,10 @@ An [OpenClaw](https://openclaw.ai) agent skill for monitoring, querying, and man
 - `NEW_RELIC_API_KEY` — User key (starts with `NRAK-`)
 - `NEW_RELIC_ACCOUNT_ID` — Numeric account ID
 
-Dataset commands require CLI **>=v0.117.0**. See the self-contained
+Dataset search, version listing, and deletion require CLI **>=v0.117.0**; record
+reads and CSV creation require **>=v0.117.7**, and JSON creation **>=v0.117.8**. See the self-contained
 [dataset reference](aimonitoring/references/datasets.md) for flags, scope, limits,
-and deletion safeguards. This feature minimum does not replace earlier workflow minima.
+upload/record behavior, and deletion safeguards. These feature minima do not replace earlier workflow minima.
 
 ## Install CLI
 
@@ -46,11 +47,12 @@ brew install newrelic-cli
 
 ### Option 2: Scoop (Windows x86_64)
 
-The default-branch manifest inspected on 2026-12-08 selects **v0.117.6**; the
-v0.117.6 tag's manifest selects **v0.117.5**. See the
+The v0.117.8 tag manifest selects **v0.117.7**. The retained default-branch
+observation from 2026-12-08 selects **v0.117.6**; it is historical, not a current
+bucket check. The v0.117.6 tag's manifest selects **v0.117.5**. See the
 [dated source observations](references/installation.md#current-scoop-selection)
 for immutable revisions and verification limits. The retained 2026-12-02 archive
-hash and layout validation applies only to **v0.117.4**, not either newer selection.
+hash and layout validation applies only to **v0.117.4**, not any newer selection.
 Scoop is permitted
 only after the [Scoop verification procedure](references/installation.md#scoop-verification-procedure-windows-x86_64):
 add the official bucket, verify its source, inspect its selected manifest, and check
@@ -94,7 +96,7 @@ newrelic profile default --profile default
 |---|---|
 | `apm/` | Performance triage — slow transactions, DB analysis, error rates |
 | `nrql/` | NRQL queries and organization-scoped macros (create/get/list/update/delete) |
-| `aimonitoring/` | AI/LLM telemetry, dataset discovery/version inventory, and approval-gated deletion |
+| `aimonitoring/` | AI/LLM telemetry, dataset/version inventory, record reads, approved CSV/JSON creation, and deletion |
 | `deployments/` | Deployment markers and release tracking |
 | `alerts/` | Read-only incident telemetry and entity alert severity |
 | `infrastructure/` | Host metrics — CPU, memory, disk, processes |

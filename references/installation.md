@@ -10,7 +10,9 @@ lowercase. If absent or different, stop. Never skip or disable checksum checks.
 Only after a match, extract the archive, place `newrelic` (`newrelic.exe` on Windows)
 on `PATH`, and run `newrelic --version`.
 Confirm the selected release before configuring credentials or using commands.
-Dataset and dataset-version commands require CLI >=v0.117.0. The v0.117.4
+Dataset search, version listing, and deletion require CLI >=v0.117.0; record reads
+and CSV creation require >=v0.117.7, and JSON creation >=v0.117.8. See the
+[dataset reference](../aimonitoring/references/datasets.md). The v0.117.4
 packaging correction does not raise command minima or replace earlier workflow minima.
 
 ## Supported installation routes
@@ -33,6 +35,15 @@ authorize their execution. Existing installation, signature, and publication
 blockers remain in force.
 
 ## Current Scoop selection
+
+The v0.117.8 [tag manifest](https://github.com/newrelic/newrelic-cli/blob/523952f7e10a378e8d98f114683455ba6cfd301f/newrelic-cli.json)
+selects **0.117.7**, `newrelic-cli_0.117.7_Windows_x86_64.zip`, root
+`newrelic.exe`, and SHA-256
+`b85c2fc519ec8fee7ca78e909a791d6c33a4b7e78332b2b43c813e81d0d35934`.
+This 2026-12-10 source observation is not a current default-branch lookup or an
+archive-byte, layout, checksum-manifest, or signature validation. Use the actual
+selected bucket manifest and full verification procedure below. The following
+2026-12-08 observations are historical and retain their original provenance.
 
 On 2026-12-08, the official default branch resolved to
 [`b2c91ac9b18f91d7da17807960015be9538b86b1`](https://github.com/newrelic/newrelic-cli/blob/b2c91ac9b18f91d7da17807960015be9538b86b1/newrelic-cli.json),
@@ -281,3 +292,15 @@ automation was executed, and neither v0.117.5 nor v0.117.6 archive was downloade
 Source and metadata checks do not extend the dated v0.117.4 byte/layout result,
 verify signatures, or clear existing activation, diagnostic, installation,
 security, or publication blockers.
+
+## Source review through v0.117.8 (2026-12-10)
+
+The 1.0.16 refresh covers [v0.117.6 through v0.117.8](https://github.com/newrelic/newrelic-cli/compare/607819c84ccc0d75f2a28680811a3aed778d126f...523952f7e10a378e8d98f114683455ba6cfd301f):
+seven commits and nine changed paths. v0.117.7 adds dataset record reads and CSV
+creation; v0.117.8 adds JSON creation. The [dataset reference](../aimonitoring/references/datasets.md#source-refresh-through-v01178)
+records immutable implementation/test links and the distinct feature minima.
+The other changes are the upstream AI Monitoring README, changelog, and Scoop
+manifest. Dependencies and other command implementations are unchanged in this
+range. No upstream code or binary was executed. Retained help captures and original
+provenance are historical; no current-help equality or new binary-capture claim is
+made. The dated archive checks above do not validate either new release.
