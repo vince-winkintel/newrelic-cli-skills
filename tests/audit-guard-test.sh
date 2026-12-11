@@ -18,7 +18,7 @@ ALL_CHECKS="check_package_manifest check_no_sudo check_no_transmission_urls
 check_description_scoped check_tool_scope_declared check_purpose_short
 check_write_gate_section check_profile_writes_confined check_api_key_quoted
 check_output_bounds check_macros_split check_no_vague_blockers
-check_size_budgets check_version check_links"
+check_install_precision check_size_budgets check_version check_links"
 
 REASON=""
 fail() {
@@ -83,7 +83,8 @@ check_no_transmission_urls() {
 check_description_scoped() {
   flat=$(frontmatter_flat)
   for want in \
-    'Use only when the user explicitly names New Relic, NRQL, or the newrelic CLI.' \
+    'Use only when the user explicitly names New Relic, NRQL, or the newrelic CLI,' \
+    'continuing a New Relic task already under way in this conversation' \
     'Do not use for generic questions' \
     'NRQL' \
     'newrelic CLI'; do
@@ -98,8 +99,19 @@ check_description_scoped() {
 }
 
 check_tool_scope_declared() {
-  frontmatter | grep -qE '^allowed-tools: .*Bash\(newrelic:\*\)' ||
-    fail "no top-level allowed-tools naming Bash(newrelic:*)"
+  line=$(frontmatter | grep -E '^allowed-tools: ' || true)
+  [ -n "$line" ] || fail "no top-level allowed-tools" || return 1
+  case "$line" in
+    *'Bash(newrelic nrql query:*)'*) ;;
+    *) fail "allowed-tools does not name read-only newrelic commands"; return 1 ;;
+  esac
+  # A grant must never pre-approve writes: no blanket newrelic or scripts entry,
+  # and no write verb in any entry.
+  if printf '%s\n' "$line" | grep -qE 'Bash\(newrelic:|Bash\(scripts|create|update|delete|revoke|remove| add|default|diagnose|validate'; then
+    fail "allowed-tools pre-approves a write or blanket command"; return 1
+  fi
+  grep -q 'pre-approves read-only commands only' SKILL.md ||
+    fail "SKILL.md does not explain the allowed-tools scope"
 }
 
 check_purpose_short() {
@@ -111,7 +123,11 @@ check_purpose_short() {
 check_write_gate_section() {
   grep -qx '## Write operations' SKILL.md || fail "SKILL.md has no '## Write operations' heading" || return 1
   grep -q 'There is no automation or batch bypass\.' SKILL.md ||
-    fail "SKILL.md lacks the no-bypass rule"
+    fail "SKILL.md lacks the no-bypass rule" || return 1
+  grep -qE '^\| `profile delete` .*re-entering the API key' SKILL.md ||
+    fail "profile delete is not marked as losing the stored key" || return 1
+  grep -qE '^\| `usermanagement users delete`, `groups delete` .*\| No \|' SKILL.md ||
+    fail "user and group deletion is not marked irreversible"
 }
 
 check_profile_writes_confined() {
@@ -120,7 +136,11 @@ check_profile_writes_confined() {
   done | grep -vx 'diagnostics/SKILL.md' || true)
   [ -z "$offenders" ] || fail "profile writes outside diagnostics/SKILL.md: $(printf '%s' "$offenders" | tr '\n' ' ')" || return 1
   grep -q 'Persistent configuration change' diagnostics/SKILL.md ||
-    fail "diagnostics/SKILL.md lacks the persistent-change warning"
+    fail "diagnostics/SKILL.md lacks the persistent-change warning" || return 1
+  grep -qF '[ -n "$PREVIOUS_DEFAULT" ]' diagnostics/SKILL.md ||
+    fail "default restore is not guarded against an empty previous default" || return 1
+  grep -q 'stop without deleting a profile' diagnostics/SKILL.md ||
+    fail "diagnostics/SKILL.md lacks the stop rule for profile deletion"
 }
 
 check_api_key_quoted() {
@@ -146,13 +166,19 @@ check_no_vague_blockers() {
   [ -z "$hits" ] || fail "$(first_hit "$hits")"
 }
 
+check_install_precision() {
+  f=references/installation.md
+  grep -qF 'tag `v<VERSION>`' "$f" || fail "$f does not pin the Scoop URL to the release tag" || return 1
+  grep -q 'not a local test of Snap' "$f" || fail "$f lacks the Snap caveat"
+}
+
 check_size_budgets() {
   over=""
   while read -r file limit; do
     size=$(wc -c < "$file" | tr -d ' ')
     [ "$size" -le "$limit" ] || over="$over $file=$size>$limit"
   done <<'EOF'
-SKILL.md 10900
+SKILL.md 11300
 references/installation.md 8000
 aimonitoring/references/datasets.md 25500
 VERSION 3000
@@ -211,6 +237,11 @@ if [ "$#" -gt 0 ]; then
   SELECTED=$*
 else
   SELECTED=$ALL_CHECKS
+fi
+
+if [ -z "$(all_files)" ]; then
+  printf 'FAIL: no files found; run this guard from a git checkout\n'
+  exit 1
 fi
 
 status=0

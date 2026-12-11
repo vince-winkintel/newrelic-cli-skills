@@ -127,8 +127,9 @@ exposed. Only `records` exposes a limit; search/list retain their original limit
 
 ## Output bounds
 
-These rules bound what is printed into the conversation. They do not reduce what
-the CLI fetches: local filters and `--limit` apply after whole pages arrive.
+These rules bound what is printed into the conversation. Local filters do not
+reduce what the CLI fetches, and `--limit` only stops paging once enough whole
+pages have arrived.
 
 - `dataset search` takes a non-empty `--name` unless the user asks for a full inventory.
 - `dataset records` always takes a positive `--limit`; use at most 50 unless the user approves a larger number.

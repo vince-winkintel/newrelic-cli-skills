@@ -16,7 +16,7 @@ and CSV creation require >=v0.117.7, and JSON creation >=v0.117.8. See the
 
 ## Supported installation routes
 
-Snap is no longer published: upstream's last Snap release was 0.68.7 (May 2023) and existing Snap installations receive no updates. Linux Snap users must uninstall the Snap package themselves, following upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades), then install from a checksum-verified official Linux release archive as described at the top of this reference. Uninstalling and installing software are operator actions; this skill does not run them. After migration, check `command -v newrelic` and `newrelic --version`; stop if the shell still selects `/snap/bin/newrelic` or reports the old version.
+Snap is no longer published: upstream's last Snap release was 0.68.7 (May 2023) and existing Snap installations receive no updates. Linux Snap users must uninstall the Snap package themselves, following upstream [installation guidance](https://github.com/newrelic/newrelic-cli/blob/607819c84ccc0d75f2a28680811a3aed778d126f/README.md#installation--upgrades), then install from a checksum-verified official Linux release archive as described at the top of this reference. Uninstalling and installing software are operator actions; this skill does not run them. After migration, check `command -v newrelic` and `newrelic --version`; stop if the shell still selects `/snap/bin/newrelic` or reports the old version. This is upstream-attributed migration guidance, not a local test of Snap or any installer.
 
 This skill documents Homebrew on macOS, verification-gated Scoop on Windows
 x86_64, and explicit official release archives. Upstream also lists automated
@@ -50,8 +50,9 @@ These are operator instructions, not a claim that a Scoop installation was teste
    `$HOME\scoop\buckets\newrelic-cli\`; a custom Scoop root changes the prefix).
    Record `version`, `architecture.64bit.url`, `architecture.64bit.hash`, and
    `architecture.64bit.bin`.
-   The URL must point at that exact version's Windows x86_64 ZIP among the release
-   assets of the official newrelic/newrelic-cli repository.
+   The URL must be on `github.com`, in the official `newrelic/newrelic-cli`
+   repository's release assets for the tag `v<VERSION>`, and name that exact
+   version's Windows x86_64 ZIP.
    Require root `bin: ["newrelic.exe"]` and verify the selected URL and SHA-256
    using step 3 for every installation selection. Every selection requires this
    full check; no earlier result carries over.

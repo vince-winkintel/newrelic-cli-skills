@@ -166,8 +166,9 @@ newrelic entity search --name "my-app" --type APPLICATION --domain APM \
 # Record the current default, then switch
 PREVIOUS_DEFAULT=$(newrelic profile list --format JSON | jq -r '.[] | select(.isDefault) | .Name')
 newrelic profile default --profile "production.us"
-# Restore the previous default when the task is done
-newrelic profile default --profile "$PREVIOUS_DEFAULT"
+
+# Later, when the task is done: restore the previous default if there was one
+[ -n "$PREVIOUS_DEFAULT" ] && newrelic profile default --profile "$PREVIOUS_DEFAULT"
 
 # Add a new profile
 newrelic profile add \
@@ -185,3 +186,7 @@ else
   printf 'Profile %s not found; refusing to delete.\n' "$PROFILE_NAME" >&2
 fi
 ```
+
+Profile names may contain dots and other punctuation. Preserve the exact identifier
+and always shell-quote it for `add`, `default`, and `delete`. If the exact-name lookup
+fails, stop without deleting a profile.

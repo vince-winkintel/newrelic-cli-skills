@@ -6,10 +6,11 @@ description: >
   and organization-scoped macros, AI Monitoring telemetry and datasets, APM triage,
   deployment markers, read-only alert and incident inspection, infrastructure
   metrics, agent diagnostics, and identity/access administration.
-  Use only when the user explicitly names New Relic, NRQL, or the newrelic CLI.
+  Use only when the user explicitly names New Relic, NRQL, or the newrelic CLI, or is
+  continuing a New Relic task already under way in this conversation.
   Do not use for generic questions about errors, performance, deployments, users,
   roles, or permissions that do not name New Relic.
-allowed-tools: Bash(newrelic:*) Bash(jq:*) Bash(scripts/*:*)
+allowed-tools: Bash(newrelic nrql query:*) Bash(newrelic nrql macros get:*) Bash(newrelic nrql macros list:*) Bash(newrelic entity search:*) Bash(newrelic apm application get:*) Bash(newrelic apm deployment list:*) Bash(newrelic profile list:*) Bash(newrelic aimonitoring application search:*) Bash(newrelic aimonitoring dataset search:*) Bash(newrelic aimonitoring dataset-version list:*) Bash(newrelic aimonitoring dataset records:*) Bash(newrelic usermanagement auth-domains get:*) Bash(newrelic usermanagement users get:*) Bash(newrelic usermanagement groups get:*) Bash(newrelic accessmanagement grants get:*) Bash(newrelic accessmanagement permissions get:*) Bash(newrelic accessmanagement roles get:*) Bash(jq:*)
 metadata:
   openclaw:
     purpose: >
@@ -37,14 +38,8 @@ metadata:
         Check newrelic --version before use; other workflow minima remain unchanged.
         See references/installation.md for CLI installation instructions.
         Use an API key scoped to the minimum required accounts.
-        Macro writes require Organization product admin or Organization manager access;
-        Organization read only grants macro reads. Confirm the effective organization
-        and its primary region before macro operations; environment credentials can
-        override the selected profile. See nrql/references/macros.md for preflight and write gates.
-        IAM writes also require organization-level authorization for the user associated
-        with the key: Authentication domain manager or Organization manager for
-        usermanagement, and Organization manager for accessmanagement grant writes.
-        Administrative user-management access requires a core or full platform user.
+        Macro and IAM writes need organization-level roles and, for user management,
+        a core or full platform user; see nrql/references/macros.md and iam/SKILL.md.
 tags:
   - newrelic
   - observability
@@ -60,7 +55,7 @@ tags:
 
 ## Quick Decision Tree
 
-Use this skill only for New Relic. If the request does not name New Relic, NRQL, or the newrelic CLI, stop.
+Use this skill only for New Relic. If the request neither names New Relic, NRQL, or the newrelic CLI nor continues a New Relic task already under way in this conversation, stop.
 
 **Performance issue reported?** → [`apm/SKILL.md`](apm/SKILL.md)
 **Need to query data or manage organization-scoped NRQL macros?** → [`nrql/SKILL.md`](nrql/SKILL.md)
@@ -106,7 +101,7 @@ change; follow [Profile Management](diagnostics/SKILL.md#profile-management).
 
 ## Write operations
 
-No command in this table runs until the user has confirmed, in the current conversation, the exact target of that command: IDs, names, account, and region. Confirmation for one target does not cover another. There is no automation or batch bypass. After each write, read the target back and report what changed. This skill never runs commands with elevated privileges (root or administrator); installing or removing software is an operator action.
+No command in this table runs until the user has confirmed, in the current conversation, the exact target of that command: IDs, names, account, and region. Confirmation for one target does not cover another. There is no automation or batch bypass. After each write, read the target back and report what changed. This skill never runs commands with elevated privileges (root or administrator); installing or removing software is an operator action. The `allowed-tools` frontmatter pre-approves read-only commands only; every write, and any other shell command, goes through the normal approval of the environment running this skill.
 
 | Operation | Module | Reversible | Confirm before running |
 |---|---|---|---|
@@ -116,9 +111,11 @@ No command in this table runs until the user has confirmed, in the current conve
 | `aimonitoring dataset create-csv`, `create-json` | [`aimonitoring/references/datasets.md`](aimonitoring/references/datasets.md) | By deletion only | Exact file contents, account, region |
 | `aimonitoring dataset delete` (cascades to all versions) | same | No | Exact dataset ID and cascade scope |
 | `aimonitoring dataset delete-version` (last version also deletes the dataset) | same | No | Exact dataset and version IDs, cascade scope |
-| `usermanagement users` and `groups` `create`, `update`, `delete`; `groups members add`, `remove` | [`iam/SKILL.md`](iam/SKILL.md) | Varies | Authentication domain, exact user or group ID, change |
+| `usermanagement users` and `groups` `create`, `update`; `groups members add`, `remove` | [`iam/SKILL.md`](iam/SKILL.md) | Yes | Authentication domain, exact user or group ID, change |
+| `usermanagement users delete`, `groups delete` | [`iam/SKILL.md`](iam/SKILL.md) | No | Authentication domain, exact user or group ID; for groups, current members and grants |
 | `accessmanagement grants create`, `revoke` | [`iam/SKILL.md`](iam/SKILL.md) | Yes | Group, role, and account or organization scope |
-| `profile add`, `default`, `delete` | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | Yes | Exact profile name, account ID, region |
+| `profile add`, `default` | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | Yes | Exact profile name, account ID, region |
+| `profile delete` | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | Only by re-entering the API key | Exact profile name |
 | `diagnose validate` (writes tracer telemetry with hostname) | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | No | Effective account and region, hostname disclosure |
 | `diagnose run` (downloads and executes nrdiag) | [`diagnostics/SKILL.md`](diagnostics/SKILL.md) | No | Download and execution; any data upload separately |
 
