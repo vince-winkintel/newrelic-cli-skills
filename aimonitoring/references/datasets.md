@@ -273,12 +273,14 @@ separately with `contains no records`, also without an index.
 After decoding, record-shape checks reject missing/null `input`, object/number/boolean
 input, empty turn arrays, non-object turns, and non-object non-null
 `additionalFields`. Only these checks report `record N in ...` with a zero-based
-index. JSON null for expected/context decodes to an empty string; null
-additionalFields is left unset. Known record keys match case-insensitively, so
-`Input` and `EXPECTED` are accepted. Duplicate keys are processed in order: later
-values replace or merge earlier values (objects can merge), rather than being
-rejected. Require canonical key spelling and no duplicate keys in approved files;
-do not rely on the CLI to enforce those review requirements.
+index. JSON null for `expected`/`context` leaves the current string unchanged
+(empty if no earlier value exists); null `additionalFields` clears the field.
+Known record keys match case-insensitively, so `Input` and `EXPECTED` are accepted.
+Duplicate keys are not rejected. Later `input`/`additionalFields` values replace
+earlier values entirely, with no object merging; later string values likewise
+replace `expected`/`context`, subject to the null exception above. Require canonical
+key spelling and no duplicate keys in approved files; do not rely on the CLI to
+enforce those review requirements.
 
 It accepts string or turn-array input independently of
 `--mode`; it does not locally enforce mode/turn-count compatibility. Use the mode
