@@ -146,6 +146,10 @@ Inspecting profiles is read-only. To target another stored profile during
 diagnostics, pass the global `--profile` flag on that one command; it changes
 nothing on disk and is the preferred approach.
 
+Never pass `--show-keys` (`-s`) to `profile list`: it prints the unmasked API and
+license keys of every stored profile. Only the exact command
+`newrelic profile list --format JSON` is pre-approved.
+
 ```bash
 # Machine-readable profile inventory; do not parse decorated table text
 newrelic profile list --format JSON

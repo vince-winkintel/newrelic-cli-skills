@@ -110,6 +110,19 @@ check_tool_scope_declared() {
   if printf '%s\n' "$line" | grep -qE 'Bash\(newrelic:|Bash\(scripts|create|update|delete|revoke|remove| add|default|diagnose|validate'; then
     fail "allowed-tools pre-approves a write or blanket command"; return 1
   fi
+  # profile list accepts --show-keys/-s, which prints unmasked keys for every
+  # stored profile, so its grant must be an exact invocation with no wildcard.
+  case "$line" in
+    *'Bash(newrelic profile list:'*) fail "profile list grant allows trailing flags such as --show-keys"; return 1 ;;
+  esac
+  case "$line" in
+    *'Bash(newrelic profile list --format JSON)'*) ;;
+    *) fail "allowed-tools lacks the exact masked profile inventory command"; return 1 ;;
+  esac
+  hits=$(packaged_sources | grep_files 'newrelic profile list.*(--show-keys| -s( |$))')
+  [ -z "$hits" ] || fail "$(first_hit "$hits")" || return 1
+  grep -qF 'Never pass `--show-keys`' diagnostics/SKILL.md ||
+    fail "diagnostics/SKILL.md does not forbid --show-keys" || return 1
   grep -q 'pre-approves read-only commands only' SKILL.md ||
     fail "SKILL.md does not explain the allowed-tools scope"
 }
@@ -208,7 +221,7 @@ link_targets() {
 
 check_links() {
   bad=""
-  for f in $( { packaged_sources; echo README.md; } | grep '\.md$' | sort -u ); do
+  for f in $( { packaged_sources; echo README.md; all_files | grep '^docs/'; } | grep '\.md$' | sort -u ); do
     dir=$(dirname "$f")
     for target in $(link_targets "$f"); do
       path=${target%%#*}
@@ -224,7 +237,10 @@ check_links() {
       if [ -z "$resolved" ] || [ ! -e "$resolved" ]; then
         bad="$bad $f->$target(missing)"; continue
       fi
-      case "$resolved" in docs/*) bad="$bad $f->$target(links into docs/)"; continue ;; esac
+      case "$f" in
+        docs/*) ;;
+        *) case "$resolved" in docs/*) bad="$bad $f->$target(links into docs/)"; continue ;; esac ;;
+      esac
       if [ -n "$anchor" ] && [ -f "$resolved" ]; then
         heading_slugs "$resolved" | grep -qx -- "$anchor" || bad="$bad $f->$target(no such heading)"
       fi

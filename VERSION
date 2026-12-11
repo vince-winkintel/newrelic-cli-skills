@@ -5,7 +5,7 @@ Release/version change metadata for this skill set lives here, not in individual
 - Skill package v1.0.17
   - Addresses the ClawHub security audit of 1.0.15 (issue #25).
   - Activation: the root description now requires the request to name New Relic, NRQL, or the newrelic CLI (or continue a New Relic task already under way), and excludes generic error, performance, user, role, and permission questions.
-  - Tool scope: root frontmatter declares allowed-tools limited to read-only commands, so writes are never pre-approved; the purpose statement is shortened to a read/write capability summary.
+  - Tool scope: root frontmatter declares allowed-tools limited to read-only commands (profile inventory only as the exact masked command, never with --show-keys), so writes are never pre-approved; the purpose statement is shortened to a read/write capability summary.
   - Write gate: SKILL.md gains a single "Write operations" table with one confirmation rule and no automation bypass.
   - Profiles: profile add/default/delete are documented only in diagnostics/SKILL.md, behind an approval warning, with per-command --profile preferred and the previous default restored.
   - Installation: references/installation.md is reduced to the procedure and its verification limits; elevated-privilege commands are removed and Snap removal is an operator action.

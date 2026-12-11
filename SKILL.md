@@ -10,7 +10,7 @@ description: >
   continuing a New Relic task already under way in this conversation.
   Do not use for generic questions about errors, performance, deployments, users,
   roles, or permissions that do not name New Relic.
-allowed-tools: Bash(newrelic nrql query:*) Bash(newrelic nrql macros get:*) Bash(newrelic nrql macros list:*) Bash(newrelic entity search:*) Bash(newrelic apm application get:*) Bash(newrelic apm deployment list:*) Bash(newrelic profile list:*) Bash(newrelic aimonitoring application search:*) Bash(newrelic aimonitoring dataset search:*) Bash(newrelic aimonitoring dataset-version list:*) Bash(newrelic aimonitoring dataset records:*) Bash(newrelic usermanagement auth-domains get:*) Bash(newrelic usermanagement users get:*) Bash(newrelic usermanagement groups get:*) Bash(newrelic accessmanagement grants get:*) Bash(newrelic accessmanagement permissions get:*) Bash(newrelic accessmanagement roles get:*) Bash(jq:*)
+allowed-tools: Bash(newrelic nrql query:*) Bash(newrelic nrql macros get:*) Bash(newrelic nrql macros list:*) Bash(newrelic entity search:*) Bash(newrelic apm application get:*) Bash(newrelic apm deployment list:*) Bash(newrelic profile list --format JSON) Bash(newrelic aimonitoring application search:*) Bash(newrelic aimonitoring dataset search:*) Bash(newrelic aimonitoring dataset-version list:*) Bash(newrelic aimonitoring dataset records:*) Bash(newrelic usermanagement auth-domains get:*) Bash(newrelic usermanagement users get:*) Bash(newrelic usermanagement groups get:*) Bash(newrelic accessmanagement grants get:*) Bash(newrelic accessmanagement permissions get:*) Bash(newrelic accessmanagement roles get:*) Bash(jq:*)
 metadata:
   openclaw:
     purpose: >

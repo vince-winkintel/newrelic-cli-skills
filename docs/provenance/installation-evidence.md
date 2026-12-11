@@ -203,7 +203,7 @@ security, or publication blockers.
 
 The 1.0.16 refresh covers [v0.117.6 through v0.117.8](https://github.com/newrelic/newrelic-cli/compare/607819c84ccc0d75f2a28680811a3aed778d126f...523952f7e10a378e8d98f114683455ba6cfd301f):
 seven commits and nine changed paths. v0.117.7 adds dataset record reads and CSV
-creation; v0.117.8 adds JSON creation. The [dataset reference](../aimonitoring/references/datasets.md#source-refresh-through-v01178)
+creation; v0.117.8 adds JSON creation. The [dataset reference](datasets-provenance.md#source-refresh-through-v01178)
 records immutable implementation/test links and the distinct feature minima.
 The other changes are the upstream AI Monitoring README, changelog, and Scoop
 manifest. Dependencies and other command implementations are unchanged in this
