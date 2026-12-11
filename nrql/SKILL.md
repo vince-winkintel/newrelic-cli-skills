@@ -155,7 +155,7 @@ and [NRQL macro permissions](https://docs.newrelic.com/docs/nrql/nrql-macros/nrq
 
 ```bash
 newrelic nrql query \
-  --accountId $NEW_RELIC_ACCOUNT_ID \
+  --accountId "$NEW_RELIC_ACCOUNT_ID" \
   --query "YOUR NRQL HERE"
 ```
 
@@ -305,11 +305,11 @@ WHERE appName = 'x' AND duration > 1
 
 ```bash
 # Raw JSON
-newrelic nrql query --accountId $NEW_RELIC_ACCOUNT_ID \
+newrelic nrql query --accountId "$NEW_RELIC_ACCOUNT_ID" \
   --query "SELECT count(*) FROM Transaction SINCE 1 hour ago" \
   --format JSON
 
 # JSON is the default; --plain emits compact text
-newrelic nrql query --accountId $NEW_RELIC_ACCOUNT_ID \
+newrelic nrql query --accountId "$NEW_RELIC_ACCOUNT_ID" \
   --query "SELECT count(*) FROM Transaction SINCE 1 hour ago"
 ```

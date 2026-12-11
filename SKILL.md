@@ -106,16 +106,7 @@ before configuring credentials.
 brew install newrelic-cli
 newrelic --version
 
-# Configure profile
-newrelic profile add \
-  --profile "default" \
-  --apiKey $NEW_RELIC_API_KEY \
-  --accountId $NEW_RELIC_ACCOUNT_ID \
-  --region US   # US, EU, JP, GOV, or FEDRAMP (alias for GOV)
-
-newrelic profile default --profile "default"
-
-# Verify
+# Inspect stored profiles (read-only)
 newrelic profile list --format JSON
 ```
 
@@ -125,6 +116,9 @@ terminal decoration. It does not necessarily identify the effective credentials:
 global `--profile` flag can select another profile, while `NEW_RELIC_API_KEY`,
 `NEW_RELIC_ACCOUNT_ID`, `NEW_RELIC_REGION`, and `NEW_RELIC_LICENSE_KEY` override the
 corresponding stored profile fields.
+
+Creating, switching, or deleting a stored profile is a persistent configuration
+change; follow [Profile Management](diagnostics/SKILL.md#profile-management).
 
 ---
 
@@ -157,7 +151,7 @@ Each module keeps its own detailed safeguards.
 newrelic entity search --name "my-app"
 
 # Run a NRQL query
-newrelic nrql query --accountId $NEW_RELIC_ACCOUNT_ID \
+newrelic nrql query --accountId "$NEW_RELIC_ACCOUNT_ID" \
   --query "SELECT average(duration) FROM Transaction WHERE appName='my-app' SINCE 1 hour ago"
 
 # Record a deployment

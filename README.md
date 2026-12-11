@@ -82,11 +82,13 @@ archive alternative and the limits of that verification.
 
 ## Setup
 
+These commands change the stored CLI configuration and affect every later `newrelic` command.
+
 ```bash
 newrelic profile add \
   --profile default \
-  --apiKey $NEW_RELIC_API_KEY \
-  --accountId $NEW_RELIC_ACCOUNT_ID \
+  --apiKey "$NEW_RELIC_API_KEY" \
+  --accountId "$NEW_RELIC_ACCOUNT_ID" \
   --region US  # US, EU, JP, GOV, or FEDRAMP (alias for GOV)
 
 newrelic profile default --profile default
